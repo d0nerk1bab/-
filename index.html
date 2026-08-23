@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lite Coffee | Завжди поряд</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      /* Палітра: Чорний, Графітовий сірий, Кавовий коричневий, Білий */
+      --bg-black: #0c0c0c;
+      --bg-card: #151515;
+      --bg-card-hover: #1c1c1c;
+      --gray-border: #2c2c2c;
+      --gray-light: #a3a3a3;
+      --gray-muted: #525252;
+      --coffee-brown: #9d6b41;
+      --coffee-dark: #663f22;
+      --coffee-light: #d4a373;
+      --coffee-border: #c89569;
+      --text-white: #ffffff;
+      --text-light: #e5e5e5;
+      
+      --font-title: 'Playfair Display', serif;
+      --font-text: 'Montserrat', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-text);
+      background-color: var(--bg-black);
+      color: var(--text-light);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Анімації появи */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ⭐️ ФІРМОВИЙ СТИЛЬ КНОПОК ⭐️ */
+    .custom-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 30px;
+      background: linear-gradient(135deg, var(--coffee-brown) 0%, var(--coffee-dark) 100%);
+      border: 2px solid var(--coffee-border);
+      border-radius: 8px;
+      color: #ffffff;
+      text-decoration: none;
+      font-family: var(--font-text);
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+      transition: all 0.35s ease;
+    }
+
+    .custom-btn::before {
+      content: '';
+      position: absolute;
+      top: -60%;
+      left: -60%;
+      width: 220%;
+      height: 220%;
+      background: linear-gradient(60deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+      transform: rotate(30deg);
+      transition: all 0.75s ease;
+    }
+
+    .custom-btn:hover {
+      background: linear-gradient(135deg, #af794c 0%, #754928 100%);
+      border-color: #f3c79e;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(167, 114, 72, 0.45);
+    }
+
+    .custom-btn:hover::before {
+      left: 100%;
+    }
+
+    /* 1. Верхня панель (Місто + Доставка) */
+    .top-bar {
+      background: #080808;
+      border-bottom: 1px solid #1f1f1f;
+      padding: 8px 20px;
+      font-size: 13px;
+    }
+
+    .top-bar-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .city-selector {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-white);
+      font-weight: 600;
+    }
+
+    .city-selector select {
+      background: #181818;
+      color: var(--coffee-light);
+      border: 1px solid var(--coffee-border);
+      padding: 4px 10px;
+      font-family: var(--font-text);
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .delivery-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-light);
+    }
+
+    .delivery-badge strong {
+      color: var(--coffee-light);
+    }
+
+    .free-tag {
+      background: var(--coffee-brown);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    /* Шапка сайту */
+    header {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background: rgba(12, 12, 12, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--gray-border);
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+    }
+
+    .logo {
+      font-family: var(--font-title);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-white);
+      text-decoration: none;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span.coffee-txt {
+      color: var(--coffee-light);
+    }
+
+    .logo-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--coffee-light);
+      box-shadow: 0 0 8px var(--coffee-light);
+      display: inline-block;
+      border-radius: 50%;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--gray-light);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      padding: 6px 10px;
+      border-bottom: 2px solid transparent;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active-link {
+      color: var(--text-white);
+      border-bottom-color: var(--coffee-light);
+    }
+
+    /* Hero банер */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(12, 12, 12, 0.92) 0%, rgba(21, 21, 21, 0.88) 100%),
+                  url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      padding: 80px 20px;
+      border-bottom: 1px solid var(--gray-border);
+      text-align: center;
+    }
+
+    .hero-box {
+      max-width: 850px;
+      background: rgba(18, 18, 18, 0.8);
+      border: 1px solid var(--gray-border);
+      padding: 45px 25px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      border: 1px solid var(--coffee-border);
+      color: var(--coffee-light);
+      padding: 5px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 20px;
+      background: rgba(167, 114, 72, 0.1);
+      border-radius: 4px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-title);
+      font-size: clamp(32px, 5vw, 52px);
+      color: var(--text-white);
+      margin-bottom: 18px;
+      line-height: 1.2;
+    }
+
+    .hero h1 span {
+      color: var(--coffee-light);
+    }
+
+    .hero p {
+      font-size: clamp(15px, 2vw, 19px);
+      color: var(--text-light);
+      margin-bottom: 30px;
+      font-weight: 300;
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Загальні секції */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 20px;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-head .subtitle {
+      color: var(--coffee-light);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-head .title {
+      font-family: var(--font-title);
+      font-size: clamp(26px, 4vw, 38px);
+      color: var(--text-white);
+    }
+
+    /* Меню з ФОТОГРАФІЯМИ */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 30px;
+    }
+
+    .menu-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gray-border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .menu-card:hover {
+      border-color: var(--coffee-border);
+      background: var(--bg-card-hover);
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+    }
+
+    .menu-img-wrap {
+      width: 100%;
+      height: 230px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .menu-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .menu-card:hover .menu-img-wrap img {
+      transform: scale(1.08);
+    }
+
+    .menu-card-body {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-grow: 1;
+    }
+
+    .menu-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed var(--gray-border);
+      padding-bottom: 12px;
+    }
+
+    .menu-name {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-white);
+    }
+
+    .menu-price {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--coffee-light);
+      white-space: nowrap;
+    }
+
+    .menu-desc {
+      color: var(--gray-light);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .menu-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: #0d0d0d;
+      border: 1px solid var(--coffee-border);
+      color: var(--coffee-light);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 4px;
+    }
+
+    /* Блок Доставки */
+    .delivery-section {
+      background: #111111;
+      border: 1px solid var(--gray-border);
+      border-left: 4px solid var(--coffee-light);
+      padding: 30px;
+      margin: 40px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .delivery-content h3 {
+      font-size: 20px;
+      color: var(--text-white);
+      margin-bottom: 6px;
+    }
+
+    .delivery-content p {
+      color: var(--gray-light);
+      font-size: 14px;
+    }
+
+    /* СЕКЦІЯ ВІДГУКІВ */
+    .reviews-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 35px;
+      margin-top: 30px;
+    }
+
+    .review-form-box {
+      background: var(--bg-card);
+      border: 1px solid var(--gray-border);
+      padding: 30px;
+    }
+
+    .review-form-box h3 {
+      color: var(--text-white);
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    .rating-select {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+
+    .star-btn {
+      background: transparent;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: #555;
+      transition: color 0.2s;
+    }
+
+    .star-btn.active, .star-btn:hover {
+      color: #ffb703;
+    }
+
+    .review-input, .review-textarea {
+      width: 100%;
+      background: #0d0d0d;
+      border: 1px solid var(--gray-border);
+      color: #fff;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      margin-bottom: 15px;
+      outline: none;
+      border-radius: 4px;
+    }
+
+    .review-input:focus, .review-textarea:focus {
+      border-color: var(--coffee-light);
+    }
+
+    .reviews-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-height: 440px;
+      overflow-y: auto;
+      padding-right: 8px;
+    }
+
+    .review-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gray-border);
+      padding: 20px;
+      border-left: 3px solid var(--coffee-brown);
+    }
+
+    .review-card-head {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .reviewer-name {
+      font-weight: 700;
+      color: var(--text-white);
+      font-size: 15px;
+    }
+
+    .review-stars {
+      color: #ffb703;
+      font-size: 14px;
+    }
+
+    .review-text {
+      color: var(--gray-light);
+      font-size: 14px;
+    }
+
+    /* КАРТКА ЛОЯЛЬНОСТІ (10% ЗНИЖКИ) */
+    .loyalty-banner {
+      background: linear-gradient(135deg, #181512 0%, #0d0c0a 100%);
+      border: 2px solid var(--coffee-border);
+      border-radius: 12px;
+      padding: 40px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-top: 50px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    .loyalty-info h3 {
+      font-family: var(--font-title);
+      font-size: clamp(22px, 3vw, 32px);
+      color: var(--text-white);
+      margin-bottom: 10px;
+    }
+
+    .loyalty-info h3 span {
+      color: var(--coffee-light);
+    }
+
+    .loyalty-info p {
+      color: var(--gray-light);
+      font-size: 15px;
+      max-width: 550px;
+    }
+
+    .loyalty-card-mockup {
+      background: linear-gradient(135deg, #9d6b41 0%, #3e2412 100%);
+      border: 2px solid #f3c79e;
+      border-radius: 12px;
+      width: 280px;
+      height: 160px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+      transform: rotate(-2deg);
+      transition: transform 0.3s;
+    }
+
+    .loyalty-card-mockup:hover {
+      transform: rotate(0deg) scale(1.04);
+    }
+
+    .card-logo {
+      font-family: var(--font-title);
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-discount {
+      font-size: 32px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+
+    .card-footer {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #fceade;
+    }
+
+    /* Контакти */
+    .contacts-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--gray-border);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+    }
+
+    .contacts-info {
+      padding: 40px 30px;
+      border-right: 1px solid var(--gray-border);
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .contact-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .item-icon {
+      width: 44px;
+      height: 44px;
+      background: #0c0c0c;
+      border: 1px solid var(--gray-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      color: var(--coffee-light);
+    }
+
+    .item-body h4 {
+      color: var(--text-white);
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 3px;
+    }
+
+    .item-body p {
+      color: var(--gray-light);
+      font-size: 14px;
+    }
+
+    .call-action-zone {
+      padding: 40px 30px;
+      background: #0f0f0f;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .call-action-zone h3 {
+      font-family: var(--font-title);
+      font-size: 24px;
+      color: var(--text-white);
+      margin-bottom: 8px;
+    }
+
+    .call-action-zone p {
+      color: var(--gray-light);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    /* Підвал */
+    footer {
+      border-top: 1px solid var(--gray-border);
+      background: #080808;
+      padding: 30px 20px;
+      text-align: center;
+      color: var(--gray-muted);
+      font-size: 13px;
+    }
+
+    footer span {
+      color: var(--coffee-light);
+    }
+
+    @media (max-width: 850px) {
+      .reviews-wrapper, .contacts-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .contacts-info {
+        border-right: none;
+        border-bottom: 1px solid var(--gray-border);
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Верхня панель (Вибір міста та умови доставки) -->
+  <div class="top-bar">
+    <div class="top-bar-container">
+      <div class="city-selector">
+        <span>📍 Ваше місто:</span>
+        <select id="citySelect" onchange="changeCity(this.value)">
+          <option value="Чернівці">Чернівці</option>
+          <option value="Вінниця">Вінниця</option>
+        </select>
+      </div>
+      <div class="delivery-badge">
+        <span>🛵 Доставка: <strong>33 грн</strong></span>
+        <span>•</span>
+        <span>Від <strong>500 грн</strong></span>
+        <span class="free-tag">Безкоштовно</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Шапка сайту -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <span class="logo-dot"></span>
+        Lite <span class="coffee-txt">Coffee</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about" class="nav-link">Про нас</a></li>
+        <li><a href="#menu" class="nav-link">Меню</a></li>
+        <li><a href="#reviews" class="nav-link">Відгуки</a></li>
+        <li><a href="#contacts" class="nav-link">Контакти</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Головний екран (Hero) -->
+  <section class="hero">
+    <div class="hero-box reveal">
+      <div class="hero-tag">Кав'ярня швидкого формату</div>
+      <h1>Lite <span>Coffee</span></h1>
+      <p>Коли захотів чашки кави, але ніякої кафешки немає — то ми завжди поряд!</p>
+      <a href="#menu" class="custom-btn">
+        Перейти до меню ↓
+      </a>
+    </div>
+  </section>
+
+  <!-- Про нас -->
+  <section class="container" id="about">
+    <div class="section-head reveal">
+      <span class="subtitle">Наші цінності</span>
+      <h2 class="title">Якість без компромісів</h2>
+    </div>
+
+    <div class="features-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
+      <div class="feature-card reveal" style="background: var(--bg-card); border: 1px solid var(--gray-border); padding: 25px;">
+        <div style="font-size: 30px; margin-bottom: 12px;">☕</div>
+        <h3 style="color: #fff; margin-bottom: 8px;">100% Натуральна кава</h3>
+        <p style="color: var(--gray-light); font-size: 14px;">Готуємо виключно зі свіжообсмажених зерен вищої якості.</p>
+      </div>
+
+      <div class="feature-card reveal" style="background: var(--bg-card); border: 1px solid var(--gray-border); padding: 25px;">
+        <div style="font-size: 30px; margin-bottom: 12px;">🍪</div>
+        <h3 style="color: #fff; margin-bottom: 8px;">Шоколадне печиво</h3>
+        <p style="color: var(--gray-light); font-size: 14px;">Свіжа домашня випічка з насиченим шоколадним смаком.</p>
+      </div>
+
+      <div class="feature-card reveal" style="background: var(--bg-card); border: 1px solid var(--gray-border); padding: 25px;">
+        <div style="font-size: 30px; margin-bottom: 12px;">🛵</div>
+        <h3 style="color: #fff; margin-bottom: 8px;">Швидка доставка</h3>
+        <p style="color: var(--gray-light); font-size: 14px;">Всього 33 грн, а при замовленні від 500 грн — за наш рахунок!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Меню З ФОТОГРАФІЯМИ -->
+  <section class="container" id="menu" style="padding-top: 0;">
+    <div class="section-head reveal">
+      <span class="subtitle">Чесні ціни та відмінний смак</span>
+      <h2 class="title">Наше Меню</h2>
+    </div>
+
+    <div class="menu-grid">
+      <!-- Кава з фото -->
+      <div class="menu-card reveal">
+        <div class="menu-img-wrap">
+          <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80" alt="Натуральна кава">
+        </div>
+        <div class="menu-card-body">
+          <div>
+            <div class="menu-card-top">
+              <span class="menu-name">Натуральна кава</span>
+              <span class="menu-price">55 грн</span>
+            </div>
+            <p class="menu-desc">Ароматна гаряча кава зі 100% натуральних свіжообсмажених зерен арабіки.</p>
+          </div>
+          <span class="menu-badge">Об'єм: 250 мл • Натуральна</span>
+        </div>
+      </div>
+
+      <!-- Печиво з фото -->
+      <div class="menu-card reveal">
+        <div class="menu-img-wrap">
+          <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=80" alt="Шоколадне печиво">
+        </div>
+        <div class="menu-card-body">
+          <div>
+            <div class="menu-card-top">
+              <span class="menu-name">Шоколадне печиво</span>
+              <span class="menu-price">100 грн</span>
+            </div>
+            <p class="menu-desc">Хрустке зовні та ніжне всередині печиво зі шматочками темного натурального шоколаду.</p>
+          </div>
+          <span class="menu-badge">1 штука • Свіжа випічка</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Банер доставки -->
+    <div class="delivery-section reveal">
+      <div class="delivery-content">
+        <h3>🛵 Доставка прямо до ваших дверей</h3>
+        <p>Вартість доставки містом — <strong>33 грн</strong>. Замовляйте від <strong>500 грн</strong> — доставка <strong>БЕЗКОШТОВНО</strong>!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- СЕКЦІЯ ВІДГУКІВ -->
+  <section class="container" id="reviews">
+    <div class="section-head reveal">
+      <span class="subtitle">Враження клієнтів</span>
+      <h2 class="title">Відгуки про Lite Coffee</h2>
+    </div>
+
+    <div class="reviews-wrapper reveal">
+      <!-- Форма написання відгуку -->
+      <div class="review-form-box">
+        <h3>Залиште свій відгук</h3>
+        <div class="rating-select">
+          <button type="button" class="star-btn active" onclick="setRating(1)">★</button>
+          <button type="button" class="star-btn active" onclick="setRating(2)">★</button>
+          <button type="button" class="star-btn active" onclick="setRating(3)">★</button>
+          <button type="button" class="star-btn active" onclick="setRating(4)">★</button>
+          <button type="button" class="star-btn active" onclick="setRating(5)">★</button>
+        </div>
+        <input type="text" id="reviewAuthor" class="review-input" placeholder="Ваше ім'я" required>
+        <textarea id="reviewText" class="review-textarea" rows="4" placeholder="Ваш відгук про нашу каву та сервіс..." required></textarea>
+        <button type="button" class="custom-btn" style="width: 100%;" onclick="submitReview()">
+          Надіслати відгук
+        </button>
+      </div>
+
+      <!-- Список відгуків -->
+      <div class="reviews-list" id="reviewsContainer">
+        <div class="review-card">
+          <div class="review-card-head">
+            <span class="reviewer-name">Олександр М.</span>
+            <span class="review-stars">★★★★★</span>
+          </div>
+          <p class="review-text">Найкраща кава в районі! Справжній насичений смак за 55 грн, а печиво просто тане в роті.</p>
+        </div>
+
+        <div class="review-card">
+          <div class="review-card-head">
+            <span class="reviewer-name">Ірина</span>
+            <span class="review-stars">★★★★★</span>
+          </div>
+          <p class="review-text">Дуже виручає швидка доставка! Кава приїхала гарячою та запашною. Дякую за сервіс!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- КАРТКА ЛОЯЛЬНОСТІ 10% ЗНИЖКИ -->
+    <div class="loyalty-banner reveal">
+      <div class="loyalty-info">
+        <h3>Картка постійного гостя — <span>10% знижки</span></h3>
+        <p>Отримайте фірмову картку Lite Coffee та економте 10% на кожній чашці натуральної кави та десертах!</p>
+      </div>
+      <div class="loyalty-card-mockup">
+        <div class="card-logo">
+          <span>☕ Lite Coffee</span>
+          <span>VIP</span>
+        </div>
+        <div class="card-discount">-10%</div>
+        <div class="card-footer">Картка постійного клієнта</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакти та ЄДИНА кнопка дзвінка -->
+  <section class="container" id="contacts">
+    <div class="section-head reveal">
+      <span class="subtitle">Чекаємо на вас</span>
+      <h2 class="title">Локація та Зв'язок</h2>
+    </div>
+
+    <div class="contacts-wrapper reveal">
+      <div class="contacts-info">
+        <div class="contact-item">
+          <div class="item-icon">📍</div>
+          <div class="item-body">
+            <h4>Адреса (<span id="contactCityTitle">Чернівці</span>)</h4>
+            <p>вул. Рєпчика, 48</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="item-icon">⏰</div>
+          <div class="item-body">
+            <h4>Графік роботи</h4>
+            <p>09:00 – 18:00 (Без вихідних)</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="item-icon">📱</div>
+          <div class="item-body">
+            <h4>Номер телефону</h4>
+            <p>+380 98 123 09 83</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ЄДИНА КНОПКА ЗА ТЕЛЕФОНУВАТИ НА САЙТІ -->
+      <div class="call-action-zone">
+        <h3>Замовляйте заздалегідь</h3>
+        <p>Зателефонуйте, і ми зваримо каву або оформимо доставку!</p>
+        <a href="tel:+380981230983" class="custom-btn">
+          📞 ЗАТЕЛЕФОНУВАТИ
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Підвал -->
+  <footer>
+    <p>© 2026 <span>Lite Coffee</span> (<span id="footerCity">Чернівці</span>). вул. Рєпчика, 48 | 09:00 - 18:00 без вихідних</p>
+  </footer>
+
+  <!-- Скрипти -->
+  <script>
+    // 1. Анімація появи при скролі
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    revealElements.forEach(el => observer.observe(el));
+
+    // 2. Зміна міста
+    function changeCity(city) {
+      document.getElementById('contactCityTitle').textContent = city;
+      document.getElementById('footerCity').textContent = city;
+    }
+
+    // 3. Логіка зірочок у відгуках
+    let currentRating = 5;
+    function setRating(rating) {
+      currentRating = rating;
+      const stars = document.querySelectorAll('.star-btn');
+      stars.forEach((star, index) => {
+        if (index < rating) {
+          star.classList.add('active');
+        } else {
+          star.classList.remove('active');
+        }
+      });
+    }
+
+    // 4. Додавання відгуку
+    function submitReview() {
+      const author = document.getElementById('reviewAuthor').value.trim();
+      const text = document.getElementById('reviewText').value.trim();
+
+      if (!author || !text) {
+        alert('Будь ласка, введіть ваше ім\'я та текст відгуку.');
+        return;
+      }
+
+      const starsStr = '★'.repeat(currentRating) + '☆'.repeat(5 - currentRating);
+      const container = document.getElementById('reviewsContainer');
+
+      const reviewDiv = document.createElement('div');
+      reviewDiv.className = 'review-card';
+      reviewDiv.innerHTML = `
+        <div class="review-card-head">
+          <span class="reviewer-name">${escapeHtml(author)}</span>
+          <span class="review-stars">${starsStr}</span>
+        </div>
+        <p class="review-text">${escapeHtml(text)}</p>
+      `;
+
+      container.prepend(reviewDiv);
+
+      // Очищення форми
+      document.getElementById('reviewAuthor').value = '';
+      document.getElementById('reviewText').value = '';
+      alert('Дякуємо за ваш відгук! Він успішно доданий.');
+    }
+
+    function escapeHtml(string) {
+      const div = document.createElement('div');
+      div.innerText = string;
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>
